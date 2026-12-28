@@ -1,4 +1,4 @@
-<div align="center">
+<div>
 <picture>
     <img alt="crates.io logo" src="https://raw.githubusercontent.com/patman1o1/cargo/main/.github/cargo-io.png" width="50%">
 </picture>
