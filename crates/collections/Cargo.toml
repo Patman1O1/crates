@@ -1,0 +1,12 @@
+[package]
+name = "collections"
+authors = ["Patman1O1 <patrickthomas101x@gmail.com>"]
+version = "0.1.0"
+license = "MIT"
+repository = "https://github.com/patman1o1/crates"
+description = "A collection of data structures."
+edition = "2024"
+
+[workspace]
+resolver = "3"
+members = ["crates/*"]
