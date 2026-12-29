@@ -655,7 +655,7 @@ impl<K, V> Tree<K, V> {
             } else {
                 (previous, RIGHT)
             };
-            let links = Links { neighbours: [previous, next], parent, ..Links::NEW };
+            let links = Links { neighbours: [previous, next], parent };
             nodes.links(index).write(links);
             nodes.write(index, key, value);
             (*nodes.links(previous)).neighbours[RIGHT] = index;
