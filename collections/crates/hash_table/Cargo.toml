@@ -2,5 +2,12 @@
 name = "hash_table"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+description = "A hash map with the API of `std::collections::HashMap`."
 
 [dependencies]
+
+[[bench]]
+name = "compare"
+harness = false
