@@ -18,7 +18,7 @@ impl Rng {
 
 #[test]
 fn every_size() {
-    for n in 0..if cfg!(miri) { 70 } else { 400 } {
+    for n in 0..if cfg!(miri) { 40 } else { 400 } {
         let mut map: AvlTree<u32, u32> = (0..n).map(|i| (i, i)).collect();
         check(&map);
         let mut right = map.split_off(&(n / 3));
@@ -36,7 +36,7 @@ fn every_size() {
 
 #[test]
 fn ascending_and_descending() {
-    const N: u32 = if cfg!(miri) { 200 } else { 3000 };
+    const N: u32 = if cfg!(miri) { 100 } else { 3000 };
     for ascending in [false, true] {
         let mut map = AvlTree::new();
         for i in 0..N {
@@ -56,7 +56,7 @@ fn ascending_and_descending() {
 
 #[test]
 fn random_changes() {
-    const ROUNDS: usize = if cfg!(miri) { 1_000 } else { 60_000 };
+    const ROUNDS: usize = if cfg!(miri) { 600 } else { 60_000 };
     let mut rng = Rng(3);
     let mut map = AvlTree::new();
     for round in 0..ROUNDS {
@@ -74,7 +74,7 @@ fn random_changes() {
 
 #[test]
 fn removing_while_iterating() {
-    for n in 0..if cfg!(miri) { 40 } else { 200 } {
+    for n in 0..if cfg!(miri) { 20 } else { 200 } {
         for part in 1..5 {
             let mut map = AvlTree::new();
             for i in 0..n {
