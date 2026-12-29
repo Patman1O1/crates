@@ -2,5 +2,12 @@
 name = "list"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+description = "A doubly linked list with the API of `std::collections::LinkedList`."
 
 [dependencies]
+
+[[bench]]
+name = "compare"
+harness = false
