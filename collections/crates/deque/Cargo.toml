@@ -2,5 +2,12 @@
 name = "deque"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+description = "A double-ended queue with the API of `std::collections::VecDeque`."
 
 [dependencies]
+
+[[bench]]
+name = "compare"
+harness = false
