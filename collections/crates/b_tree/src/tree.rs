@@ -74,7 +74,7 @@ impl<K, V> Node<K, V> {
     /// The most pairs in a node.
     const CAP: usize = {
         let size = size_of::<K>() + size_of::<V>();
-        let fitting = if size == 0 { usize::MAX } else { 512 / size };
+        let fitting = 512 / if size == 0 { 1 } else { size };
         if !Self::CHEAP {
             // Small nodes are best if they are searched linearly.
             16
@@ -837,13 +837,11 @@ impl<K, V> Tree<K, V> {
                 }
                 let left_len = if place > 0 { parent.child(place - 1).len() } else { 0 };
                 let merged = Self::balance(parent, place.saturating_sub(1));
-                if node == leaf {
-                    if place > 0 {
-                        if merged {
-                            pos = Pos::new(parent.child(place - 1), left_len + 1 + index);
-                        } else {
-                            pos.index += left_len - parent.child(place - 1).len();
-                        }
+                if node == leaf && place > 0 {
+                    if merged {
+                        pos = Pos::new(parent.child(place - 1), left_len + 1 + index);
+                    } else {
+                        pos.index += left_len - parent.child(place - 1).len();
                     }
                 }
                 if !merged {

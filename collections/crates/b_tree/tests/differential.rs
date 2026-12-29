@@ -2,7 +2,13 @@
 //! and checks that both behave the same: results, contents, panics and drops.
 
 // The point is to call everything, even where there is a simpler way.
-#![allow(clippy::perf, clippy::style, clippy::complexity, clippy::reversed_empty_ranges)]
+#![allow(
+    clippy::perf,
+    clippy::style,
+    clippy::complexity,
+    clippy::reversed_empty_ranges,
+    clippy::mutable_key_type
+)]
 
 use std::{
     cell::RefCell,
@@ -116,7 +122,7 @@ impl std::borrow::Borrow<u32> for Key {
 
 /// How often to repeat something.
 const fn rounds(n: usize) -> usize {
-    if cfg!(miri) { n / 50 } else { n }
+    if cfg!(miri) { n / 100 } else { n }
 }
 
 /// Formats a panic message, which has the name of the type.
@@ -232,9 +238,8 @@ differential! {
                 }
                 _ => "nothing".into(),
             };
-            // The order in which values are dropped isn't specified. Clones
-            // are only made for the implementation's own use, if at all.
             let mut dropped = std::mem::take(&mut *drops.borrow_mut());
+            // The order in which values are dropped isn't specified.
             dropped.sort();
             log.push(format!("{round} {entry} {} {dropped:?}", map.len()));
             if round % 50 == 0 {
@@ -393,7 +398,7 @@ differential! {
         use std::ops::Bound::{Excluded, Included, Unbounded};
         // `BTreeMap` doesn't panic for any range if it was never used, although
         // it is documented to.
-        for n in [1, 2, 30] {
+        for n in [1, 2, if cfg!(miri) { 9 } else { 30 }] {
             let mut map: V<i32, i32> = (0..n).map(|i| (i * 2, i)).collect();
             let bounds = |k| [Included(k), Excluded(k), Unbounded];
             for start in [-1, 0, 1, 2, 3, 29, 58, 59].into_iter().flat_map(bounds) {
