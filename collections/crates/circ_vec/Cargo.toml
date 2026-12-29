@@ -2,5 +2,12 @@
 name = "circ_vec"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+description = "A growable circular vector with a power-of-two capacity."
 
 [dependencies]
+
+[[bench]]
+name = "compare"
+harness = false
