@@ -43,7 +43,7 @@ fn ascending_and_descending() {
             map.insert(if ascending { i } else { N - i }, ());
             check(&map);
         }
-        while map.len() > 0 {
+        while !map.is_empty() {
             if ascending {
                 map.pop_first()
             } else {
