@@ -2,5 +2,12 @@
 name = "b_tree"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+description = "A B-tree with the API of `std::collections::BTreeMap`."
 
 [dependencies]
+
+[[bench]]
+name = "compare"
+harness = false
