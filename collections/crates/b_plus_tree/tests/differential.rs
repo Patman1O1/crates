@@ -7,7 +7,8 @@
     clippy::style,
     clippy::complexity,
     clippy::reversed_empty_ranges,
-    clippy::mutable_key_type
+    clippy::mutable_key_type,
+    clippy::forget_non_drop
 )]
 
 use std::{
