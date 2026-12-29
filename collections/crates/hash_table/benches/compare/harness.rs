@@ -221,8 +221,10 @@ fn sample<S, O>(runs: usize, setup: &impl Fn() -> S, routine: &impl Fn(&mut S) -
 fn calibrate<S, O>(setup: &impl Fn() -> S, routine: &impl Fn(&mut S) -> O) -> usize {
     let mut runs = 1;
     loop {
+        let start = Instant::now();
         let time = sample(runs, setup, routine);
-        if time >= SAMPLE_TIME.as_secs_f64() || runs >= 1 << 20 {
+        // Don't spend too long if the setup takes most of the time.
+        if time >= SAMPLE_TIME.as_secs_f64() || start.elapsed() >= 10 * SAMPLE_TIME {
             return runs;
         }
         runs *= 2;
