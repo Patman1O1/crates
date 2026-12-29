@@ -9,6 +9,7 @@
 //!
 //! - `<text>` runs only the cases whose name contains the text.
 //! - `--quick` takes fewer samples.
+//! - `--part <i>/<n>` runs only every `n`th case, starting with the `i`th.
 //! - `--markdown <file>` also writes the results as a Markdown table.
 //! - `--strict` exits with an error if any case is slower.
 
@@ -36,6 +37,8 @@ const SAMPLE_TIME: Duration = Duration::from_millis(2);
 pub struct Suite {
     filter: Option<String>,
     samples: usize,
+    part: (usize, usize),
+    cases: usize,
     markdown: Option<String>,
     strict: bool,
     title: &'static str,
@@ -58,6 +61,8 @@ impl Suite {
         let mut suite = Self {
             filter: None,
             samples: 41,
+            part: (1, 1),
+            cases: 0,
             markdown: None,
             strict: false,
             title,
@@ -70,6 +75,12 @@ impl Suite {
             match arg.as_str() {
                 "--bench" => {}
                 "--quick" => suite.samples = 11,
+                "--part" => {
+                    let part = args.next().expect("`--part` needs a value");
+                    let (i, n) = part.split_once('/').expect("the part should be like `1/3`");
+                    let number = |text: &str| text.parse().expect("the part should have numbers");
+                    suite.part = (number(i), number(n));
+                }
                 "--strict" => suite.strict = true,
                 "--markdown" => suite.markdown = args.next(),
                 _ => suite.filter = Some(arg),
@@ -90,6 +101,10 @@ impl Suite {
     ) {
         let name = name.into();
         if self.filter.as_ref().is_some_and(|filter| !name.contains(filter)) {
+            return;
+        }
+        self.cases += 1;
+        if self.cases % self.part.1 != self.part.0 % self.part.1 {
             return;
         }
 
@@ -206,8 +221,10 @@ fn sample<S, O>(runs: usize, setup: &impl Fn() -> S, routine: &impl Fn(&mut S) -
 fn calibrate<S, O>(setup: &impl Fn() -> S, routine: &impl Fn(&mut S) -> O) -> usize {
     let mut runs = 1;
     loop {
+        let start = Instant::now();
         let time = sample(runs, setup, routine);
-        if time >= SAMPLE_TIME.as_secs_f64() || runs >= 1 << 20 {
+        // Don't spend too long if the setup takes most of the time.
+        if time >= SAMPLE_TIME.as_secs_f64() || start.elapsed() >= 10 * SAMPLE_TIME {
             return runs;
         }
         runs *= 2;
