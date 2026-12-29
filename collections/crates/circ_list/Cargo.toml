@@ -2,5 +2,12 @@
 name = "circ_list"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+description = "A circular doubly linked list."
 
 [dependencies]
+
+[[bench]]
+name = "compare"
+harness = false
